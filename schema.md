@@ -16,34 +16,47 @@
 * index on `display_name`
 
 ## `categories`
-| column name   | data type | details               |
-|---------------|-----------|-----------------------|
-| `id`          | integer   | not null, primary key |
-| `category`    | string    | not null              |
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| `id`        | integer   | not null, primary key |
+| `category`  | string    | not null              |
 
 ## `attractions`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| `id`          | integer   | not null, primary key          |
-| `name`        | string    | not null                       |
-| `overview`    | text      |                                |
-| `highlights`  | text      |                                |
-| `owner_id`    | integer   | not null, indexed, foreign key |
-| `created_at`  | datetime  | not null                       |
-| `updated_at`  | datetime  | not null                       |
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `name`       | string    | not null                       |
+| `address`    | string    | not null                       |
+| `location`   | geography | PostGIS, not null, indexed     |
+| `overview`   | text      |                                |
+| `highlights` | text      |                                |
+| `owner_id`   | integer   | not null, indexed, foreign key |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
 * `owner_id` references `users`
 * index on `owner_id, unique: true`
+* index on `location`
 
-## `Reviews`
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| `id`          | integer   | not null, primary key          |
-| `title`       | string    | not null                       |
-| `body`        | text      | not null                       |
-| `rating`      | integer   | not null                       |
-| `visit_date`  | datetime  |                                |
-| `author_id`   | integer   | not null, indexed, foreign key |
-| `created_at`  | datetime  | not null                       |
-| `updated_at`  | datetime  | not null                       |
+## `reviews`
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `title`      | string    | not null                       |
+| `body`       | text      | not null                       |
+| `rating`     | integer   | not null                       |
+| `visit_date` | datetime  |                                |
+| `author_id`  | integer   | not null, indexed, foreign key |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
 * `author_id` references `users`
 * index on `author_id`
+
+## `attraction_categories`
+| column name     | data type | details                        |
+|-----------------|-----------|--------------------------------|
+| `id`            | integer   | not null, primary key          |
+| `attraction_id` | integer   | not null, indexed, foreign key |
+| `category_id`   | integer   | not null, foreign key          |
+* `attraction_id` references `attractions`
+* `category_id` references `categories`
+
