@@ -38,17 +38,20 @@
 * index on `location`
 
 ## `reviews`
-| column name  | data type | details                        |
-|--------------|-----------|--------------------------------|
-| `id`         | integer   | not null, primary key          |
-| `title`      | string    | not null                       |
-| `body`       | text      | not null                       |
-| `rating`     | integer   | not null                       |
-| `visit_date` | datetime  |                                |
-| `author_id`  | integer   | not null, indexed, foreign key |
-| `created_at` | datetime  | not null                       |
-| `updated_at` | datetime  | not null                       |
+| column name       | data type | details                                              |
+|-------------------|-----------|------------------------------------------------------|
+| `id`              | integer   | not null, primary key                                |
+| `title`           | string    | not null                                             |
+| `body`            | text      | not null                                             |
+| `rating`          | integer   | not null                                             |
+| `visit_date`      | datetime  |                                                      |
+| `author_id`       | integer   | not null, indexed, foreign key                       |
+| `reviewable_id`   | integer   | not null, indexed, foreign key, polymorphic          |
+| `reviewable_type` | string    | not null, indexed, foreign key, polymorphic          |
+| `created_at`      | datetime  | not null                                             |
+| `updated_at`      | datetime  | not null                                             |
 * `author_id` references `users`
+* reviewable references `attractions, hotels`
 * index on `author_id`
 
 ## `attraction_categories`
@@ -60,3 +63,13 @@
 * `attraction_id` references `attractions`
 * `category_id` references `categories`
 
+## `pictures`
+| column name      | data type | details                                     |
+|------------------|-----------|---------------------------------------------|
+| `id`             | integer   | not null, primary key                       |
+| `img_url`        |           | Active Storage                              |
+| `imageable_id`   | integer   | not null, indexed, foreign key, polymorphic |
+| `imageable_type` | string    | not null, indexed, foreign key, polymorphic |
+* imageable references `attractions, reviews`
+
+## `hotels`
