@@ -3,6 +3,6 @@ Welcome to the TravelGuide wiki!
 TravelGuide Live
 * MVP List
 * [Schema](schema)
-* Sample State
+* [Sample State](sample state)
 * Frontend Routes and Components
 * Backend Routes 
