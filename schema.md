@@ -37,22 +37,22 @@
 * index on `owner_id, unique: true`
 * index on `location`
 
-## `reviews`
-| column name       | data type | details                                              |
-|-------------------|-----------|------------------------------------------------------|
-| `id`              | integer   | not null, primary key                                |
-| `title`           | string    | not null                                             |
-| `body`            | text      | not null                                             |
-| `rating`          | integer   | not null                                             |
-| `visit_date`      | datetime  |                                                      |
-| `author_id`       | integer   | not null, indexed, foreign key                       |
-| `reviewable_id`   | integer   | not null, indexed, foreign key, polymorphic          |
-| `reviewable_type` | string    | not null, indexed, foreign key, polymorphic          |
-| `created_at`      | datetime  | not null                                             |
-| `updated_at`      | datetime  | not null                                             |
+## `attraction_reviews`
+| column name       | data type | details                        |
+|-------------------|-----------|--------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `title`           | string    | not null                       |
+| `body`            | text      | not null                       |
+| `rating`          | integer   | not null                       |
+| `visit_date`      | datetime  |                                |
+| `author_id`       | integer   | not null, indexed, foreign key |
+| `attraction_id`   | integer   | not null, indexed, foreign key |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
 * `author_id` references `users`
-* reviewable references `attractions, hotels`
+* `attraction_id` references `attractions`
 * index on `author_id`
+* index on `attraction_id`
 
 ## `attraction_categories`
 | column name     | data type | details                        |
@@ -73,3 +73,40 @@
 * imageable references `attractions, reviews`
 
 ## `hotels`
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `name`       | string    | not null                       |
+| `address`    | string    | not null                       |
+| `location`   | geography | PostGIS, not null, indexed     |
+| `hotel_info` | text      |                                |
+| `owner_id`   | integer   | not null, indexed, foreign key |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
+* `owner_id` references `users`
+* index on `owner_id, unique: true`
+* index on `location`
+* possibly additional columns and tables based on amount of hotel info to include
+
+## `hotel_reviews`
+| column name          | data type | details                        |
+|----------------------|-----------|--------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `title`              | string    | not null                       |
+| `body`               | text      | not null                       |
+| `rating      `       | integer   | not null                       |
+| `rating_value`       | integer   |                                |
+| `rating_location`    | integer   |                                |
+| `rating_service`     | integer   |                                |
+| `rating_rooms`       | integer   |                                |
+| `rating_cleanliness` | integer   |                                |
+| `rating_sleep`       | integer   |                                |
+| `visit_date`         | datetime  |                                |
+| `author_id`          | integer   | not null, indexed, foreign key |
+| `hotel_id`           | integer   | not null, indexed, foreign key |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+* `author_id` references `users`
+* `hotel_id` references `hotels`
+* index on `author_id`
+* index on `hotel_id`
