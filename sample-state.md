@@ -1,49 +1,44 @@
 ```
 {
   entities: {
-    chirps: {
-      1: {
-        id: 1,
-        body: "bluebirds like blueberries",
-        authorId: 11,
-      },
-      2: {
-        id: 2,
-        body: "bluebirds also like blue potatoes",
-        authorId: 25,
-      },
-      3: {
-        id: 3,
-        body: "bluebirds are more like fruit",
-        authorId: 11,
+    attractions: {
+      74: {
+        id: 74,
+        name: "La Jolla Shores Park",
+        address: "8300 Camino del Oro, La Jolla, San Diego, CA 92037",
+        location: (32.859220 -117.253490),
+        about: "Mile-long beach features gentle waves during the summer months, making this spot a prime spot 
+               for novice scuba divers."
       }
     },
     users: {
-      11: {
-        id: 11,
-        username: "blue_macaw",
-        authoredChirpIds: [1, 3],        
+      4: {
+        id: 4,
+        email: "iwanttotravel@gmail.com",
+        display_name: "Across the Globe",
+        business: false
       },
-      25: {
-        id: 25,
-        username: "blue_toucan",
-        authoredChirpIds: [2],
-        imgUrl: "https://cdn.pixabay.com/photo/2015/10/01/16/43/toucan-967334_960_720.jpg"
+      23: {
+        id: 23,
+        email: "info@hikebikekayak.com",
+        display_name: "Hike Bike Kayak",
+        business: true
       }
     },
-    chirpLikes: {
-      10: {
-        likerId: 11,
-        chirpId: 1,
-      },
-      11: {
-        likerId: 25,
-        chirpId: 1,
-      },
-      12: {
-        likerId: 25,
-        chirpId: 3,
-      },
+    hotels: {
+    },
+    categories: {
+    },
+
+    attractionCategories: {
+    },
+    attractionReviews: {
+    },
+
+    hotels: {
+    },
+
+    hotelReviews: {
     }
   },
   ui: {
@@ -53,6 +48,6 @@
     login: ["Incorrect username/password combination"],
     chirpForm: ["Chirp body cannot be blank"],
   },
-  session: { currentUserId: 25 }
+  session: { currentUserId: 4 }
 }
 ```
