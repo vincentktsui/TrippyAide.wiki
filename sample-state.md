@@ -28,9 +28,19 @@
     hotels: {
     },
     categories: {
+      5: {
+        id: 5,
+        name: "beaches"
+      },
+      10: {
+        id: 10,
+        name: "nature & parks"
+      }
     },
-
     attractionCategories: {
+      6: {
+        id: 6,
+        attraction_id: 
     },
     attractionReviews: {
     },
