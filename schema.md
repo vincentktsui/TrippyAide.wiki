@@ -28,9 +28,8 @@
 | `name`       | string    | not null                       |
 | `address`    | string    | not null                       |
 | `location`   | geography | PostGIS, not null, indexed     |
-| `overview`   | text      |                                |
-| `highlights` | text      |                                |
-| `owner_id`   | integer   | indexed, foreign key |
+| `about   `   | text      |                                |
+| `owner_id`   | integer   | indexed, foreign key           |
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
 * nullable `owner_id` references `users`
