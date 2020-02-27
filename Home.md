@@ -4,5 +4,5 @@ TravelGuide Live
 * [MVP List](https://github.com/vincentktsui/TravelGuide/wiki/mvp-list)
 * [Schema](schema)
 * [Sample State](https://github.com/vincentktsui/TravelGuide/wiki/sample-state)
-* Frontend Routes and Components
+* [Frontend Routes and Components](https://github.com/vincentktsui/TravelGuide/wiki/frontend-routes)
 * Backend Routes 
