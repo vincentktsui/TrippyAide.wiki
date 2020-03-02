@@ -18,6 +18,7 @@ The following routes, defined in `App`, will render components between `NavBar` 
   * `ProfileComponent`
 * `/attractions`
   * `AttractionIndex`
+    * `Map`
     * `AttractionItem`
 * `/attractions/new`
   * `AttractionForm`
@@ -25,10 +26,12 @@ The following routes, defined in `App`, will render components between `NavBar` 
   * `AttractionForm`
 * `/attractions/:attractionId`
   * `AttractionComponent`
+    * `Map`
   * `ReviewIndex`
     * `ReviewItem`
 * `/hotels`
   * `HotelIndex`
+    * `Map`
     * `HotelItem`
 * `/hotels/new`
   * `HotelForm`
@@ -36,6 +39,7 @@ The following routes, defined in `App`, will render components between `NavBar` 
   * `HotelForm`
 * `/hotels/:hotelId`
   * `HotelComponent`
+    * `Map`
   * `ReviewIndex`
     * `ReviewItem`
 * `/reviews/:reviewId`
