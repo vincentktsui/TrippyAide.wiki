@@ -16,12 +16,12 @@ The following routes, defined in `App`, will render components between `NavBar` 
   * `SessionForm`
 * `/users/:userId`
   * `ProfileComponent`
-* `/attractions
+* `/attractions`
   * `AttractionIndex`
     * `AttractionItem`
 * `/attractions/new`
   * `AttractionForm`
-* `/attractions/:attractionId/edit
+* `/attractions/:attractionId/edit`
   * `AttractionForm`
 * `/attractions/:attractionId`
   * `AttractionComponent`
@@ -32,7 +32,7 @@ The following routes, defined in `App`, will render components between `NavBar` 
     * `HotelItem`
 * `/hotels/new`
   * `HotelForm`
-* `/hotels/:hotelId/edit
+* `/hotels/:hotelId/edit`
   * `HotelForm`
 * `/hotels/:hotelId`
   * `HotelComponent`
