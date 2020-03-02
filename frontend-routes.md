@@ -27,7 +27,7 @@ The following routes, defined in `App`, will render components between `NavBar` 
   * `AttractionComponent`
   * `ReviewIndex`
     * `ReviewItem`
-* `/hotels
+* `/hotels`
   * `HotelIndex`
     * `HotelItem`
 * `/hotels/new`
